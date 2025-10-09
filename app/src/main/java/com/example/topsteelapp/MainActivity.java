@@ -1,22 +1,26 @@
 package com.example.topsteelapp;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.navigation.NavigationView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +29,11 @@ public class MainActivity extends AppCompatActivity {
 
     RecyclerView rvCategories, rvProjects;
     BottomNavigationView bottomNav;
+    DrawerLayout drawerLayout;
+    NavigationView navigationView;
+    ImageButton btnMenu;
+    TextView seeMoreText; // "See more..." reference
+    MaterialButton btnContactUs; // ✅ Contact Us button
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,12 +43,56 @@ public class MainActivity extends AppCompatActivity {
         rvCategories = findViewById(R.id.rvCategories);
         rvProjects = findViewById(R.id.rvProjects);
         bottomNav = findViewById(R.id.bottom_navigation);
+        drawerLayout = findViewById(R.id.drawerLayout);
+        navigationView = findViewById(R.id.navigationView);
+        btnMenu = findViewById(R.id.btnMenu);
+        seeMoreText = findViewById(R.id.seeMoreText);
+        btnContactUs = findViewById(R.id.btnContactUs); // ✅ init
+
+        // Hamburger button open drawer
+        btnMenu.setOnClickListener(v -> drawerLayout.openDrawer(GravityCompat.START));
+
+        // Navigation drawer item clicks
+        navigationView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                Toast.makeText(this, "Home", Toast.LENGTH_SHORT).show();
+            } else if (id == R.id.nav_about) {
+                startActivity(new Intent(MainActivity.this, AboutUsActivity.class));
+            } else if (id == R.id.nav_products) {
+                Toast.makeText(this, "Products", Toast.LENGTH_SHORT).show();
+            } else if (id == R.id.nav_contact) {
+                startActivity(new Intent(MainActivity.this, ContactUsActivity.class));
+            } else if (id == R.id.nav_gallery) {
+                Toast.makeText(this, "Project Gallery", Toast.LENGTH_SHORT).show();
+            } else if (id == R.id.nav_policies) {
+                Toast.makeText(this, "Policies & Terms", Toast.LENGTH_SHORT).show();
+            } else if (id == R.id.nav_login) {
+                startActivity(new Intent(MainActivity.this, LoginActivity.class));
+            }
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
+        });
+
+        // "See more..." text opens About Us
+        seeMoreText.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AboutUsActivity.class);
+            startActivity(intent);
+        });
+
+        // ✅ CONTACT US button click
+        btnContactUs.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ContactUsActivity.class);
+            startActivity(intent);
+        });
 
         // Categories (horizontal)
         List<Category> categories = new ArrayList<>();
         categories.add(new Category("Prefabricated Container", R.drawable.prefab_container));
         categories.add(new Category("Prefabricated Booth", R.drawable.prefab_booth));
         categories.add(new Category("Prefabricated Toilet", R.drawable.prefab_toilet));
+        categories.add(new Category("Fiber Glass Septic Tank", R.drawable.septic));
+
 
         LinearLayoutManager lm = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
         rvCategories.setLayoutManager(lm);
@@ -56,33 +109,10 @@ public class MainActivity extends AppCompatActivity {
         // Bottom nav actions
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-
-            // Check login state
-            SharedPreferences prefs = getSharedPreferences("MyAppPrefs", MODE_PRIVATE);
-            boolean isLoggedIn = prefs.getBoolean("isLoggedIn", false);
-
             if (id == R.id.nav_home) {
                 return true; // already here
-            } else if (id == R.id.nav_cart) {
-                if (isLoggedIn) {
-                    startActivity(new Intent(MainActivity.this, CartActivity.class));
-                } else {
-                    startActivity(new Intent(MainActivity.this, LoginActivity.class));
-                }
-                return true;
-            } else if (id == R.id.nav_messages) {
-                if (isLoggedIn) {
-                    startActivity(new Intent(MainActivity.this, MessagesActivity.class));
-                } else {
-                    startActivity(new Intent(MainActivity.this, LoginActivity.class));
-                }
-                return true;
-            } else if (id == R.id.nav_profile) {
-                if (isLoggedIn) {
-                    startActivity(new Intent(MainActivity.this, ProfileActivity.class));
-                } else {
-                    startActivity(new Intent(MainActivity.this, LoginActivity.class));
-                }
+            } else if (id == R.id.nav_cart || id == R.id.nav_messages || id == R.id.nav_profile) {
+                startActivity(new Intent(MainActivity.this, LoginActivity.class));
                 return true;
             }
             return false;
@@ -93,19 +123,19 @@ public class MainActivity extends AppCompatActivity {
     static class Category {
         String title;
         int imageRes;
-        Category(String t, int i){ title = t; imageRes = i;}
+        Category(String t, int i) { title = t; imageRes = i; }
     }
 
     static class Project {
         String title;
         int imageRes;
-        Project(String t, int i){ title = t; imageRes = i;}
+        Project(String t, int i) { title = t; imageRes = i; }
     }
 
     /* --- Adapters --- */
     private class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.VH> {
         private final List<Category> items;
-        CategoryAdapter(List<Category> list){ items = list; }
+        CategoryAdapter(List<Category> list) { items = list; }
 
         @NonNull
         @Override
@@ -140,7 +170,7 @@ public class MainActivity extends AppCompatActivity {
 
     private class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.VH> {
         private final List<Project> items;
-        ProjectAdapter(List<Project> list){ items = list; }
+        ProjectAdapter(List<Project> list) { items = list; }
 
         @NonNull
         @Override
@@ -160,6 +190,8 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @Override
+
+
         public int getItemCount() { return items.size(); }
 
         class VH extends RecyclerView.ViewHolder {

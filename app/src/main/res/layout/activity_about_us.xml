@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@android:color/white">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Back Button -->
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/back"
+                android:background="@android:color/transparent"
+                android:contentDescription="Back"
+                android:layout_gravity="start"
+                android:padding="4dp" />
+
+            <!-- About Us -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="About Us"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:gravity="center"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:fontFamily="@font/poppins_bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="At Top Steel Development Trading Corp., we turn innovative ideas into solid structures. As a leading provider of high-quality Prefab Containers, Toilets, Portalets, Guard Houses, Kiosks, Toll Booths, and Parking Booths, we specialize in modular solutions that are built to last and designed to adapt.
+
+Guided by our tagline, “Modular Design, Endless Possibilities,” we embrace versatility and smart design to meet the unique demands of every client. Whether for construction, commercial use, or public service, our products are crafted with precision, functionality, and a keen eye for detail.
+
+Every unit we build reflects our commitment to durability, convenience, and customization. With a strong focus on quality and innovation, we aim to redefine the standards of modular construction—delivering structures that are not only efficient but also built for the future.
+
+We don’t just build spaces—we create solutions that move with you."
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center_horizontal" />
+
+            <!-- Mission -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Our Mission"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:fontFamily="@font/poppins_semibold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="To deliver reliable, innovative, and customizable modular solutions that empower industries and uplift communities — one structure at a time."
+                android:textSize="14sp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center_horizontal" />
+
+            <!-- Vision -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Our Vision"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:fontFamily="@font/poppins_semibold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="To be the most trusted name in modular construction, recognized for quality, innovation, and service excellence across the Philippines and beyond."
+                android:textSize="14sp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center_horizontal" />
+
+            <!-- Core Values -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Core Values"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:fontFamily="@font/poppins_semibold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• Integrity\n• Innovation\n• Customer Commitment\n• Excellence"
+                android:textSize="14sp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center_horizontal"
+                android:layout_marginBottom="24dp" />
+
+            <!-- Footer -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Let’s build something great together."
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:fontFamily="@font/poppins_semibold" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

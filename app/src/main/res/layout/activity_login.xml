@@ -2,106 +2,165 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp">
+    android:fillViewport="true"
+    android:background="@android:color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <!-- Email -->
+        <!-- Back button -->
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/back"
+            android:contentDescription="Back"
+            android:padding="4dp" />
+
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="80dp"
+            android:src="@drawable/logo"
+            android:contentDescription="Logo"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="32dp" />
+
+        <!-- Email/Mobile -->
         <EditText
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Email"
+            android:layout_height="50dp"
+            android:background="@drawable/edit_text_box"
+            android:hint="Mobile number or email"
+            android:padding="12dp"
             android:inputType="textEmailAddress"
-            android:layout_marginBottom="12dp" />
+            android:textColor="@android:color/black"
+            android:textSize="14sp"
+            android:layout_marginBottom="12dp"/>
 
         <!-- Password -->
         <EditText
             android:id="@+id/etPassword"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
+            android:background="@drawable/edit_text_box"
             android:hint="Password"
+            android:padding="12dp"
             android:inputType="textPassword"
-            android:layout_marginBottom="8dp" />
+            android:drawableRight="@drawable/pass"
+            android:textColor="@android:color/black"
+            android:textSize="14sp"/>
 
-        <!-- Remember Me + Forgot Password in one row -->
+        <!-- Remember + Forgot -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="16dp">
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical">
 
             <CheckBox
                 android:id="@+id/cbRemember"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Remember me"
-                android:layout_weight="1" />
+                android:textSize="13sp"
+                android:buttonTint="@color/black"
+                android:layout_weight="1"/>
 
             <TextView
                 android:id="@+id/tvForgotPassword"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Forgot Password?"
-                android:textColor="@android:color/holo_red_dark"
-                android:padding="4dp"
-                android:layout_gravity="end"/>
+                android:text="Forgot password?"
+                android:textColor="@color/black"
+                android:textSize="13sp"/>
         </LinearLayout>
 
-
-        <!-- Login Button -->
+        <!-- Login button -->
         <Button
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Login"
-            android:layout_marginBottom="16dp" />
+            android:layout_height="50dp"
+            android:text="LOGIN"
+            android:textAllCaps="true"
+            android:textColor="@color/red"
+            android:background="@drawable/btn_red_border"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="16dp"/>
 
-        <!-- OR Divider -->
+        <!-- Sign up -->
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/tvRegister"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="OR"
-            android:gravity="center"
-            android:layout_marginBottom="16dp" />
+            android:text="Don’t have an account? Sign up."
+            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:textSize="14sp"/>
 
-        <!-- Google Login Button with Icon -->
+        <!-- OR -->
         <LinearLayout
-            android:id="@+id/btnGoogle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:padding="12dp"
+            android:layout_marginTop="20dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="@android:color/darker_gray"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="or"
+                android:textSize="14sp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:textColor="@color/black"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="@android:color/darker_gray"/>
+        </LinearLayout>
+
+        <!-- Google login -->
+        <LinearLayout
+            android:id="@+id/btnGoogle"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:background="@drawable/google_button_bg"
-            android:layout_marginBottom="20dp">
+            android:padding="12dp"
+            android:layout_marginTop="16dp">
 
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/google"
-                android:contentDescription="Google logo"
-                android:layout_marginEnd="12dp" />
+                android:contentDescription="Google Icon"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Login with Google"
+                android:textSize="14sp"
                 android:textColor="@android:color/black"
-                android:textSize="16sp" />
+                android:layout_marginStart="12dp"/>
         </LinearLayout>
-
-        <!-- Register link -->
-        <TextView
-            android:id="@+id/tvRegister"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Don't have an account? Register"
-            android:gravity="center" />
 
     </LinearLayout>
 </ScrollView>

@@ -1,383 +1,476 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/root"
+    android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <!-- Scrollable content above bottom nav -->
-    <ScrollView
-        android:id="@+id/scrollView"
+    <!-- Main content -->
+    <RelativeLayout
+        android:id="@+id/root"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@id/bottom_navigation"
-        android:fillViewport="true"
-        android:padding="16dp">
+        android:layout_height="match_parent">
 
-        <LinearLayout
-            android:orientation="vertical"
+        <!-- Scrollable content above bottom nav -->
+        <ScrollView
+            android:id="@+id/scrollView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="match_parent"
+            android:layout_above="@id/bottom_navigation"
+            android:fillViewport="true"
+            android:padding="16dp">
 
-            <!-- Header: logo + menu -->
             <LinearLayout
+                android:orientation="vertical"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp">
+                android:layout_height="wrap_content">
 
-                <ImageView
-                    android:id="@+id/logo_small"
-                    android:layout_width="70dp"
-                    android:layout_height="72dp"
-                    android:contentDescription="Logo"
-                    android:src="@drawable/logo" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"/>
-
-                <ImageButton
-                    android:id="@+id/btnMenu"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@drawable/menu"
-                    android:contentDescription="menu"
-                    android:scaleType="centerInside"/>
-            </LinearLayout>
-
-            <!-- Welcome texts -->
-            <TextView
-                android:id="@+id/tvWelcome"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Welcome!"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                android:layout_marginTop="8dp"/>
-
-            <TextView
-                android:id="@+id/tvSubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Modular Design, Endless Possibilities"
-                android:textSize="12sp"
-                android:layout_marginBottom="12dp"/>
-
-            <!-- Big banner image -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="18dp"
-                app:cardUseCompatPadding="true">
-
-                <ImageView
-                    android:id="@+id/bannerImage"
+                <!-- Header: logo + menu -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/logobanner" />
-            </androidx.cardview.widget.CardView>
-
-            <!-- small features row -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="12dp">
-
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center_horizontal">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/check"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quality" android:textSize="12sp"/>
+                        android:id="@+id/logo_small"
+                        android:layout_width="70dp"
+                        android:layout_height="72dp"
+                        android:contentDescription="Logo"
+                        android:src="@drawable/logo" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"/>
+
+                    <ImageButton
+                        android:id="@+id/btnMenu"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/menu"
+                        android:contentDescription="menu"
+                        android:scaleType="centerInside"/>
                 </LinearLayout>
 
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center_horizontal">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/check"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fast Installation" android:textSize="12sp"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center_horizontal">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/check"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sustainable" android:textSize="12sp"/>
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Find by Category header -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
-
+                <!-- Welcome texts -->
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="Find by Category"
-                    android:textSize="16sp"
-                    android:textStyle="bold"/>
-                <TextView
+                    android:id="@+id/tvWelcome"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="See All"
+                    android:text="Welcome!"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/poppins_semibold"/>
+
+                <TextView
+                    android:id="@+id/tvSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Modular Design, Endless Possibilities"
                     android:textSize="12sp"
-                    android:textColor="@color/splash_red"/>
-            </LinearLayout>
+                    android:layout_marginBottom="12dp"
+                    android:fontFamily="@font/poppins_regular"/>
 
-            <!-- categories horizontal list -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvCategories"
-                android:layout_width="match_parent"
-                android:layout_height="140dp"
-                android:layout_marginBottom="18dp"
-                android:orientation="horizontal"
-                android:overScrollMode="never"/>
-
-            <!-- Promo big banner -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="200dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="4dp"
-                android:layout_marginBottom="18dp">
-
-                <FrameLayout
+                <!-- Big banner image -->
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="200dp"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardUseCompatPadding="true">
 
-                    <!-- Background image -->
                     <ImageView
+                        android:id="@+id/bannerImage"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/custom" />
+                        android:src="@drawable/logobanner" />
+                </androidx.cardview.widget.CardView>
 
-                    <!-- Dark overlay -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="#80000000" />
+                <!-- small features row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
 
-                    <!-- Texts + button -->
                     <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
                         android:orientation="vertical"
-                        android:gravity="center"
-                        android:padding="20dp">
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal">
 
-                        <!-- Headline (split into 2 lines) -->
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/check"/>
+                        <TextView android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Design Your Own —"
-                            android:textColor="@android:color/white"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="We’ll Build It for You!"
-                            android:textColor="@android:color/white"
-                            android:textSize="20sp"
-                            android:textStyle="bold"
-                            android:layout_marginBottom="8dp"/>
-
-                        <!-- Subtitle -->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Why settle for standard when you can customize?\nShare your dream project with us and get a tailored quotation — fast and easy."
-                            android:textColor="@android:color/white"
+                            android:text="Quality"
                             android:textSize="12sp"
-                            android:gravity="center"
-                            android:layout_marginBottom="12dp"/>
-
-                        <!-- Outlined white button -->
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnCustom"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Start my Custom Request"
-                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                            app:strokeColor="@android:color/white"
-                            app:strokeWidth="2dp"
-                            android:textColor="@android:color/white"
-                            android:backgroundTint="@android:color/transparent"/>
+                            android:fontFamily="@font/poppins_regular"/>
                     </LinearLayout>
-                </FrameLayout>
-            </androidx.cardview.widget.CardView>
 
-            <!-- Project Gallery header -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/check"/>
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Fast Installation"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/poppins_regular"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/check"/>
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sustainable"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/poppins_regular"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Find by Category header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Find by Category"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins_semibold"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="See All"
+                        android:textSize="12sp"
+                        android:textColor="@color/splash_red"
+                        android:fontFamily="@font/poppins_regular"/>
+                </LinearLayout>
+
+                <!-- categories horizontal list -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="140dp"
+                    android:layout_marginBottom="18dp"
+                    android:orientation="horizontal"
+                    android:overScrollMode="never"/>
+
+                <!-- Promo big banner -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    android:layout_marginBottom="18dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <!-- Background image -->
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/custom" />
+
+                        <!-- Dark overlay -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="#80000000" />
+
+                        <!-- Texts + button -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="20dp">
+
+                            <!-- Headline (split into 2 lines) -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Design Your Own —"
+                                android:textColor="@android:color/white"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                android:fontFamily="@font/poppins_semibold"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="We’ll Build It for You!"
+                                android:textColor="@android:color/white"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                android:layout_marginBottom="8dp"
+                                android:fontFamily="@font/poppins_semibold"/>
+
+                            <!-- Subtitle -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Why settle for standard when you can customize?\nShare your dream project with us and get a tailored quotation — fast and easy."
+                                android:textColor="@android:color/white"
+                                android:textSize="12sp"
+                                android:gravity="center"
+                                android:layout_marginBottom="12dp"
+                                android:fontFamily="@font/poppins_regular"/>
+
+                            <!-- Outlined white button -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnCustom"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Start my Custom Request"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                app:strokeColor="@android:color/white"
+                                app:strokeWidth="2dp"
+                                android:textColor="@android:color/white"
+                                android:backgroundTint="@android:color/transparent"
+                                android:fontFamily="@font/poppins_semibold"/>
+                        </LinearLayout>
+                    </FrameLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Project Gallery header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Project Gallery"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins_semibold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="See all"
+                        android:textSize="12sp"
+                        android:textColor="@color/splash_red"
+                        android:fontFamily="@font/poppins_regular"/>
+                </LinearLayout>
+
+                <!-- projects grid -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvProjects"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="18dp"
+                    android:overScrollMode="never"/>
+
+                <!-- About Us -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="About Us"
+                    android:textStyle="bold"
+                    android:textSize="20sp"
+                    android:gravity="center"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textColor="#000000"/>
 
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                    android:id="@+id/aboutText"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Project Gallery"
-                    android:textSize="16sp"
-                    android:textStyle="bold"/>
+                    android:maxLines="4"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="At Top Steel Development Trading Corp., we turn innovative ideas into solid structures. As a leading provider of high-quality Prefab Containers, Toilets, Portables, Guard Houses, Kiosks, Toll Booths, and Parking Booths, we specialize in modular solutions that are built to last and designed to adapt."
+                    android:textSize="13sp"
+                    android:layout_marginBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/seeMoreText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="See more...."
+                    android:textColor="@color/splash_red"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="12dp"
+                    android:fontFamily="@font/poppins_regular"/>
+
+                <!-- Contact Us -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Get in touch"
+                    android:textStyle="bold"
+                    android:textSize="20sp"
+                    android:gravity="center"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textColor="#000000"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="See all"
-                    android:textSize="12sp"
-                    android:textColor="@color/splash_red"/>
+                    android:text="Have questions or need a quote? We’re here to help."
+                    android:textStyle="normal"
+                    android:textSize="16sp"
+                    android:layout_gravity="center_horizontal"
+                    android:textAlignment="center"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textColor="#000000"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/gmail"/>
+                    <TextView android:layout_marginStart="8dp"
+                        android:text=" Email us"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_regular"/>
+
+                    <View android:layout_width="16dp" android:layout_height="1dp"/>
+
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/phone"/>
+                    <TextView android:layout_marginStart="8dp"
+                        android:text=" Call us"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_regular"/>
+
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/pin"/>
+                    <TextView android:layout_marginStart="8dp"
+                        android:text="Visit our office"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_regular"/>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnContactUs"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="CONTACT US"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_marginBottom="16dp"
+                    app:strokeColor="@color/splash_red"
+                    app:strokeWidth="2dp"
+                    android:textColor="@color/splash_red"
+                    android:fontFamily="@font/poppins_semibold"/>
+
+                <!-- Follow us -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Follow us:"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textSize="16sp"
+                    android:layout_marginTop="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Stay updated with our latest projects, promos, and news!"
+                    android:gravity="center"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textSize="14sp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="12dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="4dp">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/fb"/>
+
+                    <View
+                        android:layout_width="16dp"
+                        android:layout_height="1dp"/>
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/tiktok"/>
+
+                </LinearLayout>
+
+
+                <View android:layout_width="match_parent" android:layout_height="80dp"/>
             </LinearLayout>
+        </ScrollView>
 
-            <!-- projects grid -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvProjects"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
-                android:overScrollMode="never"/>
+        <!-- Bottom Navigation -->
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_navigation"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_alignParentBottom="true"
+            app:menu="@menu/bottom_nav_menu"/>
+    </RelativeLayout>
 
-            <!-- About Us -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="About Us"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="6dp"/>
-
-            <TextView
-                android:id="@+id/aboutText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:maxLines="4"
-                android:ellipsize="end"
-                android:text="At Top Steel Development Trading Corp., we turn innovative ideas into solid structures. As a leading provider of high-quality Prefab Containers, Toilets, Portables, Guard Houses, Kiosks, Toll Booths, and Parking Booths, we specialize in modular solutions that are built to last and designed to adapt."
-                android:textSize="13sp"
-                android:layout_marginBottom="4dp"/>
-
-            <TextView
-                android:id="@+id/seeMoreText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="See more...."
-                android:textColor="@color/splash_red"
-                android:textSize="12sp"
-                android:layout_marginBottom="12dp"/>
-
-            <!-- Contact Us -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Get in touch"
-                android:textStyle="bold"
-                android:textSize="20sp"
-                android:gravity="center"
-                android:layout_marginBottom="8dp"
-                android:fontFamily="@font/poppins_semibold"
-                android:textColor="#000000"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Have questions or need a quote? We’re here to help."
-                android:textStyle="normal"
-                android:textSize="16sp"
-                android:layout_gravity="center_horizontal"
-                android:textAlignment="center"
-                android:layout_marginBottom="8dp"
-                android:fontFamily="@font/poppins_regular"
-                android:textColor="#000000"/>
-
-
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="12dp">
-
-                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/gmail"/>
-                <TextView android:layout_marginStart="8dp" android:text=" Email us" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-
-                <View android:layout_width="16dp" android:layout_height="1dp"/>
-
-                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/phone"/>
-                <TextView android:layout_marginStart="8dp" android:text=" Call us" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-
-                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/pin"/>
-                <TextView android:layout_marginStart="8dp" android:text="Visit our office" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            </LinearLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnContactUs"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="CONTACT US"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_marginBottom="16dp"
-                app:strokeColor="@color/splash_red"
-                app:strokeWidth="2dp"
-                android:textColor="@color/splash_red"/>
-
-            <!-- Follow us -->
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Follow us:" android:textStyle="bold" />
-            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
-                <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/fb"/>
-                <View android:layout_width="12dp" android:layout_height="1dp"/>
-                <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/tiktok"/>
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="80dp"/>
-        </LinearLayout>
-    </ScrollView>
-
-    <!-- Bottom Navigation -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_alignParentBottom="true"
-        app:menu="@menu/bottom_nav_menu"/>
-</RelativeLayout>
+    <!-- Side Navigation Drawer -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigationView"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:menu="@menu/drawer_menu"
+        app:itemTextColor="@color/black"
+        app:itemIconTint="@null"
+        app:itemTextAppearance="@style/PoppinsDrawerItem"/>
+</androidx.drawerlayout.widget.DrawerLayout>
