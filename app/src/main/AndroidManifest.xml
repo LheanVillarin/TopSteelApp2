@@ -11,50 +11,45 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TopSteelApp">
-
+        <activity
+            android:name=".MessageDialog"
+            android:exported="false" />
         <!-- Splash1 is the launcher (entry point) -->
         <activity
             android:name=".Splash1Activity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-
-        <!-- Other splash screens -->
-        <activity android:name=".Splash2Activity" android:exported="false" />
-        <activity android:name=".Splash3Activity" android:exported="false" />
-
-        <!-- Main Activity (home) -->
+        </activity> <!-- Other splash screens -->
+        <activity
+            android:name=".Splash2Activity"
+            android:exported="false" />
+        <activity
+            android:name=".Splash3Activity"
+            android:exported="false" /> <!-- Main Activity (home) -->
         <activity
             android:name=".MainActivity"
             android:exported="false"
-            android:label="Home" />
-
-        <!-- Contact Us Page -->
+            android:label="Home" /> <!-- Contact Us Page -->
         <activity
             android:name=".ContactUsActivity"
             android:exported="false"
-            android:label="Contact Us" />
-
-        <!-- About Us Page -->
+            android:label="Contact Us" /> <!-- About Us Page -->
         <activity
             android:name=".AboutUsActivity"
             android:exported="false"
-            android:label="About Us" />
-
-        <!-- Register Activity -->
+            android:label="About Us" /> <!-- Register Activity -->
         <activity
             android:name=".RegisterActivity"
             android:exported="false"
-            android:label="Register" />
-
-        <!-- Login Activity -->
+            android:label="Register" /> <!-- Login Activity -->
         <activity
             android:name=".LoginActivity"
             android:exported="false"
             android:label="Login" />
-
     </application>
+
 </manifest>
